@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>街口支付喚起測試</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f5f5f5;
+        }
+        .pay-btn {
+            background-color: #c8102e; /* 街口红 */
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .debug-text {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+            word-break: break-all;
+            padding: 0 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <a id="jkosLink" class="pay-btn" href="#">
+        點擊支付 (Open Jkopay)
+    </a>
+
+    <div class="debug-text">
+        正在喚起 URL: jkos://...
+    </div>
+
+    <script>
+        // 你的原始 URL字符串
+        var rawUrl = "jkos://j=OL#1:ENT#QlE1Q2g1ME5YOEluencvVUZRMWMzQT09:S#c71b1881-4b2f-11f0-bdc1-f8f21e0d1b98:A#747:CUR#TWD:SRC#REDIRECT_MWEB:UNRDM#0.00:FX#0:TA#747:TCUR#TWD:FXR#1.00:UR#1:D#D&s=d28851199196b8fe910ad7093fcad239d291c22ba1dd1dee257f041d8964920c;
+
+        // 获取按钮元素
+        var linkBtn = document.getElementById('jkosLink');
+
+        // 设置 href
+        linkBtn.href = rawUrl;
+
+        // 【可选】如果你发现无法唤起，可能是因为特殊字符问题
+        // 某些浏览器对 URL 中的 '#' 处理敏感，可能需要把 '#' 替换为 '%23'
+        // 如果上面的 rawUrl 不行，请尝试打开下面这行注释：
+        // linkBtn.href = rawUrl.replace(/#/g, '%23');
+    </script>
+</body>
+</html>
